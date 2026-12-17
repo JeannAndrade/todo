@@ -4,9 +4,9 @@ using Application.Categorias.Commands.UpdateCategoria;
 using Application.Categorias.Queries.GetCategoria;
 using Application.Categorias.Queries.GetCategoriasList;
 using Application.Repositories;
-using Domain.DataTransferObjects;
 using LumiaFoundation.AspNetCore.Api.ActionFilters;
 using Microsoft.AspNetCore.Mvc;
+using Service.Categorias.DTOs;
 using CategoriaDto = Service.Categorias.DTOs.CategoriaDto;
 
 namespace Service.Categorias;

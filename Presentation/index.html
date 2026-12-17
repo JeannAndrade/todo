@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas Tarefas</title>
+  <link rel="stylesheet" href="stylesheets/style.css">
+  <link type="image/x-icon" href="images/favicon.ico" rel="icon">
+</head>
+<body>
+  <header class="topo">
+    <h1>Minhas Tarefas</h1>
+  </header>
+
+  <p id="mensagem-erro" class="erro" role="alert" hidden></p>
+
+  <div class="layout">
+    <!-- Barra lateral: categorias -->
+    <aside class="categorias" aria-label="Categorias">
+      <div class="categorias__cabecalho">
+        <h2>Categorias</h2>
+        <label class="ordenacao">
+          <span class="visually-hidden">Ordenar categorias</span>
+          <select id="ordem-categorias">
+            <option value="nome">Nome (A–Z)</option>
+            <option value="nome desc">Nome (Z–A)</option>
+          </select>
+        </label>
+      </div>
+
+      <ul id="lista-categorias" class="lista-categorias"></ul>
+
+      <form id="form-categoria" class="form-linha">
+        <label class="visually-hidden" for="nova-categoria">Nome da nova categoria</label>
+        <input id="nova-categoria" name="nome" type="text" placeholder="Nova categoria" required maxlength="100" autocomplete="off">
+        <button type="submit">Adicionar</button>
+      </form>
+    </aside>
+
+    <!-- Área principal: tarefas da categoria selecionada -->
+    <main class="tarefas" aria-live="polite">
+      <p id="sem-categoria" class="vazio">Selecione ou crie uma categoria para ver as tarefas.</p>
+
+      <section id="painel-tarefas" hidden>
+        <div class="tarefas__cabecalho">
+          <h2 id="titulo-categoria"></h2>
+          <div class="acoes">
+            <label class="ordenacao">
+              <span class="visually-hidden">Ordenar tarefas</span>
+              <select id="ordem-tarefas">
+                <option value="descricao">Descrição (A–Z)</option>
+                <option value="descricao desc">Descrição (Z–A)</option>
+                <option value="finalizada">Pendentes primeiro</option>
+                <option value="finalizada desc">Finalizadas primeiro</option>
+              </select>
+            </label>
+            <button id="btn-renomear-categoria" type="button">Renomear</button>
+            <button id="btn-excluir-categoria" type="button" class="perigo">Excluir</button>
+          </div>
+        </div>
+
+        <form id="form-tarefa" class="form-linha">
+          <label class="visually-hidden" for="nova-tarefa">Descrição da nova tarefa</label>
+          <input id="nova-tarefa" name="descricao" type="text" placeholder="O que precisa ser feito?" required maxlength="200" autocomplete="off">
+          <button type="submit">Adicionar</button>
+        </form>
+
+        <ul id="lista-tarefas" class="lista-tarefas"></ul>
+        <p id="sem-tarefas" class="vazio" hidden>Nenhuma tarefa nesta categoria.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Diálogo reutilizado para renomear categoria / editar tarefa -->
+  <dialog id="dialogo-edicao">
+    <form method="dialog" id="form-edicao">
+      <h3 id="dialogo-titulo"></h3>
+      <label class="visually-hidden" for="dialogo-campo">Novo valor</label>
+      <input id="dialogo-campo" type="text" required maxlength="200" autocomplete="off">
+      <div class="dialogo__botoes">
+        <button type="button" id="dialogo-cancelar">Cancelar</button>
+        <button type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modelos de itens -->
+  <template id="tpl-categoria">
+    <li class="categoria">
+      <button type="button" class="categoria__botao"></button>
+    </li>
+  </template>
+
+  <template id="tpl-tarefa">
+    <li class="tarefa">
+      <label class="tarefa__check">
+        <input type="checkbox">
+        <span class="tarefa__texto"></span>
+      </label>
+      <div class="acoes">
+        <button type="button" class="tarefa__editar">Editar</button>
+        <button type="button" class="tarefa__excluir perigo">Excluir</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="./javascripts/app.js"></script>
+</body>
+</html>

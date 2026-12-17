@@ -1,0 +1,226 @@
+:root {
+  --bg: #f5f6f8;
+  --painel: #ffffff;
+  --texto: #1f2430;
+  --suave: #6b7280;
+  --borda: #e2e5ea;
+  --destaque: #3b6cf6;
+  --perigo: #d64545;
+  --raio: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+}
+
+.topo {
+  padding: 1rem 1.5rem;
+  background: var(--painel);
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+.categorias,
+.tarefas {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.categorias__cabecalho,
+.tarefas__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .75rem;
+  flex-wrap: wrap;
+}
+
+.acoes {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+ul {
+  list-style: none;
+  margin: 0 0 .75rem;
+  padding: 0;
+}
+
+.categoria__botao {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: .55rem .65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.categoria__botao:hover {
+  background: var(--bg);
+}
+
+.categoria--ativa .categoria__botao {
+  background: var(--destaque);
+  color: #fff;
+}
+
+.form-linha {
+  display: flex;
+  gap: .4rem;
+  margin-bottom: .75rem;
+}
+
+.form-linha input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-linha button {
+  flex-shrink: 0;
+}
+
+input[type="text"],
+select {
+  padding: .5rem .6rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+button {
+  padding: .5rem .8rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--bg);
+}
+
+button[type="submit"] {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: #fff;
+}
+
+button[type="submit"]:hover {
+  filter: brightness(.95);
+}
+
+button.perigo {
+  color: var(--perigo);
+}
+
+.tarefa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .6rem .25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.tarefa__check {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 1;
+  cursor: pointer;
+}
+
+.tarefa--finalizada .tarefa__texto {
+  text-decoration: line-through;
+  color: var(--suave);
+}
+
+.vazio {
+  color: var(--suave);
+}
+
+.erro {
+  max-width: 1000px;
+  margin: 1rem auto 0;
+  padding: .7rem 1rem;
+  background: #fdecec;
+  color: var(--perigo);
+  border: 1px solid #f5c2c2;
+  border-radius: var(--raio);
+}
+
+dialog {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  min-width: min(90vw, 360px);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .35);
+}
+
+dialog h3 {
+  margin: 0 0 .75rem;
+}
+
+dialog input {
+  width: 100%;
+}
+
+.dialogo__botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

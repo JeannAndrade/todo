@@ -1,0 +1,89 @@
+name: todo-list-api
+
+services:
+  db:
+    image: mariadb:12.3.3
+    restart: unless-stopped
+    networks: [data]
+    volumes:
+      - db-data:/var/lib/mysql
+    environment:
+      MARIADB_ROOT_PASSWORD: ${TODO_DB_ROOT:?Defina TODO_DB_ROOT no .env}
+      MARIADB_DATABASE: ${TODO_DB_NAME:?Defina TODO_DB_NAME no .env}
+      MARIADB_USER: ${TODO_DB_USER:?Defina TODO_DB_USER no .env}
+      MARIADB_PASSWORD: ${TODO_DB_PASS:?Defina TODO_DB_PASS no .env}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+      start_interval: 2s
+
+  migrations:
+    image: todo-list-api-migrations
+    build:
+      context: .
+      target: migrations
+    restart: "no"
+    networks: [data]
+    environment:
+      TODO_DB_HOST: db
+      TODO_DB_PORT: "3306"
+      TODO_DB_USER: ${TODO_DB_USER:?Defina TODO_DB_USER no .env}
+      TODO_DB_PASS: ${TODO_DB_PASS:?Defina TODO_DB_PASS no .env}
+      TODO_DB_NAME: ${TODO_DB_NAME:?Defina TODO_DB_NAME no .env}
+      DBMAJORVERSION: ${DBMAJORVERSION:-12}
+      DBMINORVERSION: ${DBMINORVERSION:-3}
+      DBBUILDVERSION: ${DBBUILDVERSION:-3}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: todo-list-api
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    networks: [app, data]
+    ports:
+      - "127.0.0.1:5003:8080"
+    volumes:
+      - api-logs:/app/logs
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      TODO_DB_HOST: db
+      TODO_DB_PORT: "3306"
+      TODO_DB_USER: ${TODO_DB_USER:?Defina TODO_DB_USER no .env}
+      TODO_DB_PASS: ${TODO_DB_PASS:?Defina TODO_DB_PASS no .env}
+      TODO_DB_NAME: ${TODO_DB_NAME:?Defina TODO_DB_NAME no .env}
+      DBMAJORVERSION: ${DBMAJORVERSION:-12}
+      DBMINORVERSION: ${DBMINORVERSION:-3}
+      DBBUILDVERSION: ${DBBUILDVERSION:-3}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+
+  site:
+    image: todo-list-site
+    build:
+      context: .
+      target: site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  app: {}
+  data:
+    internal: true
+
+volumes:
+  db-data:
+  api-logs:
