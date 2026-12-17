@@ -1,4 +1,4 @@
-name: todo-list-api
+name: todo
 
 services:
   db:
@@ -47,8 +47,6 @@ services:
       target: api
     restart: unless-stopped
     networks: [app, data]
-    ports:
-      - "127.0.0.1:5003:8080"
     volumes:
       - api-logs:/app/logs
     environment:
@@ -73,8 +71,9 @@ services:
       context: .
       target: site
     restart: unless-stopped
+    networks: [app]
     ports:
-      - "127.0.0.1:8081:80"
+      - "127.0.0.1:5001:80"
     depends_on:
       api:
         condition: service_healthy

@@ -66,8 +66,8 @@ HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --start-interval=2s -
     CMD ["healthcheck", "8080", "/health/ready"]
 ENTRYPOINT ["dotnet", "Service.dll"]
 
-# Static frontend served by Nginx. The browser calls the API through the
-# published localhost:5003 port configured in Presentation/javascripts/app.js.
+# Frontend served by Nginx, which proxies API requests over the Compose network.
 FROM nginx:alpine AS site
 COPY Presentation/ /usr/share/nginx/html/
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80

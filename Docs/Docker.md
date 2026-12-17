@@ -1,6 +1,6 @@
 # Todo List em containers
 
-O Compose sobe um MariaDB, aplica as migrations, inicia a API e serve o site estático em Nginx. Abra o site em `http://localhost:8081`; ele chama a API em `http://localhost:5003`. O MariaDB não publica porta no host.
+O Compose sobe um MariaDB, aplica as migrations, inicia a API e serve o site estático em Nginx. Abra o site em `http://localhost:5001`. O navegador acessa a API pelo próprio site, e o Nginx encaminha essas requisições para a API na rede interna do Compose. Apenas o site publica uma porta no host; a API e o MariaDB não publicam portas.
 
 ## Iniciar
 
@@ -28,4 +28,4 @@ docker compose down
 
 Para remover também os dados persistidos, execute `docker compose down --volumes`.
 
-As portas do site e da API ficam vinculadas a `127.0.0.1`, para acesso apenas a partir do próprio computador. Para acessar a aplicação de outro computador, ajuste o endereço publicado e a URL configurada no site.
+A porta do site fica vinculada a `127.0.0.1`, para acesso apenas a partir do próprio computador. Para acessar a aplicação de outro computador, ajuste o endereço publicado no serviço `site`.

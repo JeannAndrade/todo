@@ -1,4 +1,4 @@
-const API = "http://localhost:5003/api";
+const API = "/api";
 
 const estado = {
   categorias: [],
@@ -65,7 +65,7 @@ function mostrarErro(erro) {
   console.error(erro);
   const el = $("mensagem-erro");
   el.textContent = erro instanceof TypeError
-    ? "Não foi possível conectar à API. Ela está rodando em localhost:5003 e com CORS liberado?"
+    ? "Não foi possível conectar à API. Verifique se o site e a API estão disponíveis."
     : erro.message;
   el.hidden = false;
 }
