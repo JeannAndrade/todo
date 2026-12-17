@@ -6,7 +6,7 @@ namespace Application.Tarefas.Commands.UpdateTarefa;
 public record TarefaModelForUpdate
 {
     [Required(ErrorMessage = "Descrição da Tarefa é obrigatória")]
-    [MaxLength(60, ErrorMessage = "Descrição da Tarefa não deve exceder 60 caracteres")]
+    [MaxLength(150, ErrorMessage = "Descrição da Tarefa não deve exceder 150 caracteres")]
     public string Descricao { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "O status da Tarefa é obrigatório")]

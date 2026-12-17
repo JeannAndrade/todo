@@ -53,7 +53,7 @@ public class TarefaController(
     {
         //TODO fazer o validador da categoriaId
 
-        var createdTarefa = _createTarefaCommand.ExecuteAsync(tarefa.ToModelForCreation(categoriaId));
+        var createdTarefa = await _createTarefaCommand.ExecuteAsync(tarefa.ToModelForCreation(categoriaId));
 
         return CreatedAtRoute(
             "GetTarefaPorCategoria",
