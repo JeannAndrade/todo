@@ -51,7 +51,10 @@ const categoriasApi = {
 };
 
 const tarefasApi = {
-  listar: (catId, ordem) => api(`/categorias/${catId}/tarefas${qs(ordem)}`),
+  listar: async (catId, ordem) => {
+    const tarefas = await api(`/categorias/${catId}/tarefas${qs(ordem)}`);
+    return tarefas.sort((a, b) => Number(a.finalizada) - Number(b.finalizada));
+  },
   criar: (catId, descricao) =>
     api(`/categorias/${catId}/tarefas`, { metodo: "POST", corpo: { descricao, finalizada: false } }),
   atualizar: (catId, id, dados) =>
