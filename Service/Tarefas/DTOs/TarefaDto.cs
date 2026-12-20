@@ -7,6 +7,7 @@ public class TarefaDto
     public Guid Id { get; set; }
     public string Descricao { get; set; } = string.Empty;
     public bool Finalizada { get; set; }
+    public List<string> Hashtags { get; set; } = [];
 
     public static TarefaDto FromApplication(TarefaModel tarefa)
     {
@@ -14,7 +15,8 @@ public class TarefaDto
         {
             Id = tarefa.Id,
             Descricao = tarefa.Descricao,
-            Finalizada = tarefa.Finalizada
+            Finalizada = tarefa.Finalizada,
+            Hashtags = tarefa.Hashtags
         };
     }
 

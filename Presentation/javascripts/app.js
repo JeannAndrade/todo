@@ -102,6 +102,21 @@ function renderizarCategorias() {
   }
 }
 
+// Exibe as hashtags da tarefa como cápsulas. A API devolve a lista em `hashtags`;
+// o "#" é acrescentado na exibição caso a API envie as tags sem ele.
+function renderizarHashtags(lista, hashtags) {
+  lista.replaceChildren();
+  const tags = Array.isArray(hashtags) ? hashtags : [];
+  lista.hidden = tags.length === 0;
+
+  for (const tag of tags) {
+    const capsula = document.createElement("li");
+    capsula.className = "hashtag";
+    capsula.textContent = tag.startsWith("#") ? tag : `#${tag}`;
+    lista.append(capsula);
+  }
+}
+
 function renderizarTarefas() {
   const categoria = estado.categorias.find((c) => c.id === estado.categoriaAtualId);
   $("sem-categoria").hidden = Boolean(categoria);
@@ -119,6 +134,7 @@ function renderizarTarefas() {
     check.checked = tarefa.finalizada;
     item.querySelector(".tarefa__texto").textContent = tarefa.descricao;
     item.classList.toggle("tarefa--finalizada", tarefa.finalizada);
+    renderizarHashtags(item.querySelector(".tarefa__hashtags"), tarefa.hashtags);
 
     check.addEventListener("change", () =>
       executar(async () => {

@@ -157,12 +157,49 @@ button.perigo {
   border-bottom: 1px solid var(--borda);
 }
 
+.tarefa__corpo {
+  flex: 1;
+  min-width: 0;
+}
+
 .tarefa__check {
   display: flex;
   align-items: center;
   gap: .6rem;
-  flex: 1;
   cursor: pointer;
+}
+
+.tarefa__check input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Hashtags: cápsulas azuis abaixo da descrição, alinhadas ao texto (largura do checkbox + gap) */
+.tarefa__hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .4rem 0 0 calc(1rem + .6rem);
+}
+
+.tarefa__hashtags[hidden] {
+  display: none;
+}
+
+.hashtag {
+  padding: .1rem .65rem;
+  border-radius: 999px;
+  background: #dbe6ff;
+  color: #1d3fb8;
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tarefa--finalizada .hashtag {
+  opacity: .6;
 }
 
 .tarefa--finalizada .tarefa__texto {

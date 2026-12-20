@@ -92,10 +92,13 @@
 
   <template id="tpl-tarefa">
     <li class="tarefa">
-      <label class="tarefa__check">
-        <input type="checkbox">
-        <span class="tarefa__texto"></span>
-      </label>
+      <div class="tarefa__corpo">
+        <label class="tarefa__check">
+          <input type="checkbox">
+          <span class="tarefa__texto"></span>
+        </label>
+        <ul class="tarefa__hashtags" aria-label="Hashtags" hidden></ul>
+      </div>
       <div class="acoes">
         <button type="button" class="tarefa__editar">Editar</button>
         <button type="button" class="tarefa__excluir perigo">Excluir</button>

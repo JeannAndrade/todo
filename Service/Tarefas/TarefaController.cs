@@ -2,11 +2,11 @@ using Application.Repositories;
 using Application.Tarefas.Commands.CreateTarefa;
 using Application.Tarefas.Commands.DeleteTarefa;
 using Application.Tarefas.Commands.UpdateTarefa;
-using Application.Tarefas.Queries.GetTaferaList;
 using Application.Tarefas.Queries.GetTarefa;
 using LumiaFoundation.AspNetCore.Api.ActionFilters;
 using Microsoft.AspNetCore.Mvc;
 using Service.Tarefas.DTOs;
+using Application.Tarefas.Queries.GetTarefaList;
 
 namespace Service.Tarefas;
 
@@ -27,7 +27,7 @@ public class TarefaController(
     private readonly IGetTarefaQuery _getTarefaPorIdQuery = getTarefaPorIdQuery;
 
     [HttpGet]
-    public async Task<IActionResult> GetTarefasForCategoria(Guid categoriaId, [FromQuery] TarefaParameters tarefaParameters)
+    public async Task<ActionResult<IEnumerable<TarefaDto>>> GetTarefasForCategoria(Guid categoriaId, [FromQuery] TarefaParameters tarefaParameters)
     {
         /* var caetgoria = await _repository.Categoria.GetCategoriaAsync(categoriaId, trackChanges: false);
         if (caetgoria == null)
@@ -41,7 +41,7 @@ public class TarefaController(
     }
 
     [HttpGet("{id}", Name = "GetTarefaPorCategoria")]
-    public async Task<IActionResult> GetTarefaPorCategoria(Guid categoriaId, Guid id)
+    public async Task<ActionResult<TarefaDto>> GetTarefaPorCategoria(Guid categoriaId, Guid id)
     {
         var tarefa = await _getTarefaPorIdQuery.ExecuteAsync(categoriaId, id);
         return Ok(TarefaDto.FromApplication(tarefa));
@@ -49,7 +49,7 @@ public class TarefaController(
 
     [HttpPost]
     [ServiceFilter(typeof(DtoNotEmptyValidationAttribute))]
-    public async Task<IActionResult> CreateTarefaForCategoria(Guid categoriaId, [FromBody] TarefaForCreationDto tarefa)
+    public async Task<ActionResult<TarefaDto>> CreateTarefaForCategoria(Guid categoriaId, [FromBody] TarefaForCreationDto tarefa)
     {
         //TODO fazer o validador da categoriaId
 
@@ -74,7 +74,7 @@ public class TarefaController(
 
     [HttpPut("{id}")]
     [ServiceFilter(typeof(DtoNotEmptyValidationAttribute))]
-    public async Task<IActionResult> UpdateTarefaForCategoria(Guid categoriaId, Guid id, [FromBody] TarefaForUpdateDto tarefa)
+    public async Task<ActionResult<TarefaDto>> UpdateTarefaForCategoria(Guid categoriaId, Guid id, [FromBody] TarefaForUpdateDto tarefa)
     {
         await _updateTarefaCommand.ExecuteAsync(tarefa.ToModelForUpdate(), categoriaId, id);
 

@@ -16,7 +16,7 @@ partial class TodoDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216010238_IdentidadeInicial";
+    public override string LastMigrationId => "20261220005345_AddHashtagTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -42,6 +42,31 @@ partial class TodoDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("Categorias");
+            });
+
+        modelBuilder.Entity("Domain.Hashtags.Hashtag", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("char(36)")
+                    .HasColumnName("HashtagId");
+
+                b.Property<string>("Nome")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("varchar(80)");
+
+                b.Property<string>("NomeNormalizado")
+                    .IsRequired()
+                    .HasMaxLength(80)
+                    .HasColumnType("varchar(80)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("NomeNormalizado")
+                    .IsUnique();
+
+                b.ToTable("Hashtags");
             });
 
         modelBuilder.Entity("Domain.Tarefas.Tarefa", b =>
@@ -70,6 +95,23 @@ partial class TodoDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Tarefas");
             });
 
+        modelBuilder.Entity("TarefaHashtag", b =>
+            {
+                b.Property<Guid>("TarefaId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("TarefaId");
+
+                b.Property<Guid>("HashtagId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("HashtagId");
+
+                b.HasKey("TarefaId", "HashtagId");
+
+                b.HasIndex("HashtagId");
+
+                b.ToTable("TarefaHashtags");
+            });
+
         modelBuilder.Entity("Domain.Tarefas.Tarefa", b =>
             {
                 b.HasOne("Domain.Categorias.Categoria", "Categoria")
@@ -79,6 +121,21 @@ partial class TodoDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Categoria");
+            });
+
+        modelBuilder.Entity("TarefaHashtag", b =>
+            {
+                b.HasOne("Domain.Hashtags.Hashtag", null)
+                    .WithMany()
+                    .HasForeignKey("HashtagId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Domain.Tarefas.Tarefa", null)
+                    .WithMany()
+                    .HasForeignKey("TarefaId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Domain.Categorias.Categoria", b =>

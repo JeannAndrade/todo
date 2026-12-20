@@ -1,7 +1,7 @@
 
 using Application.Repositories;
 
-namespace Application.Tarefas.Queries.GetTaferaList
+namespace Application.Tarefas.Queries.GetTarefaList
 {
     public interface IGetTarefasListQuery
     {
