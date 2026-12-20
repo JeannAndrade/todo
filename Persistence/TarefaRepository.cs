@@ -12,6 +12,7 @@ public class TarefaRepository(TodoDbContext repositoryContext) : BaseRepository<
     public async Task<IEnumerable<Tarefa>> GetTarefasAsync(Guid categoriaId, TarefaParameters tarefaParameters, bool trackChanges)
     {
         var tarefas = await FindByCondition(e => e.CategoriaId.Equals(categoriaId), trackChanges)
+            .Include(t => t.Hashtags)
             .Sort(tarefaParameters.OrderBy)
             .ToListAsync();
 
@@ -20,5 +21,6 @@ public class TarefaRepository(TodoDbContext repositoryContext) : BaseRepository<
 
     public async Task<Tarefa?> GetTarefaAsync(Guid categoriaId, Guid id, bool trackChanges) =>
         await FindByCondition(e => e.CategoriaId.Equals(categoriaId) && e.Id.Equals(id), trackChanges)
+            .Include(t => t.Hashtags)
             .SingleOrDefaultAsync();
 }

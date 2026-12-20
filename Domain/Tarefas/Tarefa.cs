@@ -1,4 +1,5 @@
 using Domain.Categorias;
+using Domain.Hashtags;
 using LumiaFoundation.Core.Domain;
 
 namespace Domain.Tarefas;
@@ -9,4 +10,6 @@ public class Tarefa : Entity
     public bool Finalizada { get; set; }
     public Guid CategoriaId { get; set; }
     public Categoria Categoria { get; set; } = null!;
+
+    public ICollection<Hashtag> Hashtags { get; set; } = [];
 }

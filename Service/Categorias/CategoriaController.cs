@@ -28,14 +28,14 @@ public class CategoriaController(
     private readonly IGetCategoriaQuery _getCategoriaQuery = getCategoriaQuery;
 
     [HttpGet]
-    public async Task<IActionResult> GetCategoriasAsync([FromQuery] CategoriaParameters categoriaParameters)
+    public async Task<ActionResult<IEnumerable<CategoriaDto>>> GetCategoriasAsync([FromQuery] CategoriaParameters categoriaParameters)
     {
         var categorias = await _getCategoriasListQuery.ExecuteAsync(categoriaParameters);
         return Ok(CategoriaDto.FromApplication(categorias));
     }
 
     [HttpGet("{id}", Name = "CategoriaById")]
-    public async Task<IActionResult> GetCategoria(Guid id)
+    public async Task<ActionResult<CategoriaDto>> GetCategoria(Guid id)
     {
         var categoria = await _getCategoriaQuery.ExecuteAsync(id);
         return Ok(CategoriaDto.FromApplication(categoria));
@@ -43,7 +43,7 @@ public class CategoriaController(
 
     [HttpPost]
     [ServiceFilter(typeof(DtoNotEmptyValidationAttribute))]
-    public async Task<IActionResult> CreateCategoria([FromBody] CategoriaForCreationDto categoria)
+    public async Task<ActionResult<CategoriaDto>> CreateCategoria([FromBody] CategoriaForCreationDto categoria)
     {
         var createdCategoria = await _createCategoriaCommand.ExecuteAsync(new CategoriaModelForCreation
         {
@@ -65,7 +65,7 @@ public class CategoriaController(
 
     [HttpPut("{id}")]
     [ServiceFilter(typeof(DtoNotEmptyValidationAttribute))]
-    public async Task<IActionResult> UpdateCategoria(Guid id, [FromBody] CategoriaForUpdateDto categoria)
+    public async Task<ActionResult<CategoriaDto>> UpdateCategoria(Guid id, [FromBody] CategoriaForUpdateDto categoria)
     {
         await _updateCategoriaCommand.ExecuteAsync(new CategoriaModelForUpdate
         {

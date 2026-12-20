@@ -1,4 +1,5 @@
 using Domain.Categorias;
+using Domain.Hashtags;
 using Domain.Tarefas;
 using LumiaFoundation.EFRepository.Repository;
 using Microsoft.EntityFrameworkCore;
@@ -16,4 +17,5 @@ public class TodoDbContext(DbContextOptions<TodoDbContext> options) : Repository
     }
     public DbSet<Tarefa> Tarefas => Set<Tarefa>();
     public DbSet<Categoria> Categorias => Set<Categoria>();
+    public DbSet<Hashtag> Hashtags => Set<Hashtag>();
 }
