@@ -1,15 +1,17 @@
 
+using Application.Hashtags;
 using Application.Repositories;
-using Domain.Hashtags;
-using Domain.Tarefas;
 using LumiaFoundation.Core.Utils;
 using LumiaFoundation.Core.Validators;
 
 namespace Application.Tarefas.Commands.CreateTarefa;
 
-public class CreateTarefaCommand(IRepositoryManager repositoryManager) : ICreateTarefaCommand
+public class CreateTarefaCommand(
+    IRepositoryManager repositoryManager,
+    IHashtagResolver hashtagResolver) : ICreateTarefaCommand
 {
     private readonly IRepositoryManager _repositoryManager = repositoryManager;
+    private readonly IHashtagResolver _hashtagResolver = hashtagResolver;
 
     public async Task<TarefaModel> ExecuteAsync(TarefaModelForCreation tarefaModel)
     {
@@ -21,34 +23,12 @@ public class CreateTarefaCommand(IRepositoryManager repositoryManager) : ICreate
 
         var tarefa = tarefaModel.ToDomain();
 
-        await HandleHashtags(tarefa, hashtags);
+        foreach (var hashtag in await _hashtagResolver.ResolveAsync(hashtags))
+            tarefa.Hashtags.Add(hashtag);
 
         _repositoryManager.Tarefa.Create(tarefa);
         await _repositoryManager.SaveAsync();
 
         return TarefaModel.FromDomain(tarefa);
-    }
-
-    private async Task HandleHashtags(Tarefa tarefa, string[] hashtags)
-    {
-        foreach (var hashtag in hashtags)
-        {
-            var existingTag = await _repositoryManager.Hashtag.GetHashtagByNomeNormalizadoAsync(
-                TextoHelper.Normalizar(hashtag), true);
-            if (existingTag != null)
-            {
-                tarefa.Hashtags.Add(existingTag);
-            }
-            else
-            {
-                var newHashtag = new Hashtag
-                {
-                    Nome = hashtag,
-                    NomeNormalizado =
-                        TextoHelper.Normalizar(hashtag)
-                };
-                tarefa.Hashtags.Add(newHashtag);
-            }
-        }
     }
 }
