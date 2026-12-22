@@ -25,12 +25,10 @@ public class UpdateTarefaCommand(
 
         tarefa.Descricao = tarefaModel.Descricao;
         tarefa.Finalizada = tarefaModel.Finalizada;
-        tarefa.Hashtags.Clear();
+        var hashtagsResolvidas = await _hashtagResolver.ResolveAsync(hashtags);
+        tarefa.Hashtags = [.. hashtagsResolvidas];
 
-        foreach (var hashtag in await _hashtagResolver.ResolveAsync(hashtags))
-            tarefa.Hashtags.Add(hashtag);
-
-        _repositoryManager.Tarefa.Create(tarefa);
+        _repositoryManager.Tarefa.Update(tarefa);
         await _repositoryManager.SaveAsync();
 
         return TarefaModel.FromDomain(tarefa);

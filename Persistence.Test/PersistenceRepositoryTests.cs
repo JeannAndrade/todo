@@ -1,6 +1,9 @@
 using Domain.Categorias;
 using Domain.Hashtags;
 using Domain.Tarefas;
+using Application.Hashtags;
+using Application.Tarefas.Commands.UpdateTarefa;
+using Persistence.Management;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
@@ -78,6 +81,37 @@ public class PersistenceRepositoryTests
         Assert.Null(await repository.GetHashtagByNomeNormalizadoAsync("missing", false));
         db.Hashtags.Add(new Hashtag { Nome = "dotnet", NomeNormalizado = "dotnet" });
         await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+    }
+
+    [Fact]
+    public async Task Update_tarefa_can_finish_task_while_reusing_existing_hashtag()
+    {
+        var (connection, db) = CreateContext();
+        await using var _ = connection;
+        await using var __ = db;
+        var categoria = new Categoria { Nome = "Casa" };
+        var hashtag = new Hashtag { Nome = "casa", NomeNormalizado = "casa" };
+        db.AddRange(categoria, hashtag);
+        await db.SaveChangesAsync();
+        var tarefa = new Tarefa { Descricao = "Arrumar", Categoria = categoria, CategoriaId = categoria.Id, Hashtags = [hashtag] };
+        db.Tarefas.Add(tarefa);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var command = new UpdateTarefaCommand(new RepositoryManager(db), new HashtagResolver(new RepositoryManager(db)));
+        var result = await command.ExecuteAsync(
+            new TarefaModelForUpdate { Descricao = "Arrumar #CASA", Finalizada = true, CategoriaId = categoria.Id },
+            categoria.Id,
+            tarefa.Id);
+
+        Assert.True(result.Finalizada);
+        Assert.Equal("Arrumar", result.Descricao);
+        Assert.Equal("CASA", Assert.Single(result.Hashtags));
+        db.ChangeTracker.Clear();
+        var persisted = await db.Tarefas.Include(t => t.Hashtags).SingleAsync(t => t.Id == tarefa.Id);
+        Assert.True(persisted.Finalizada);
+        Assert.Equal("casa", Assert.Single(persisted.Hashtags).NomeNormalizado, ignoreCase: true);
+        Assert.Equal(2, await db.Hashtags.CountAsync());
     }
 
     [Fact]

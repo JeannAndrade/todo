@@ -101,7 +101,7 @@ public class ApplicationFlowTests
         Assert.Equal("New", tarefa.Descricao);
         Assert.True(tarefa.Finalizada);
         Assert.Equal("new", Assert.Single(result.Hashtags));
-        Assert.Same(tarefa, repo.Tarefas.Created);
+        Assert.Same(tarefa, repo.Tarefas.Updated);
         Assert.Equal(1, repo.SaveCount);
     }
 
@@ -177,11 +177,11 @@ public class ApplicationFlowTests
 
     private sealed class FakeTarefaRepository : ITarefaRepository
     {
-        public Tarefa? Single; public IEnumerable<Tarefa> Items = []; public Tarefa? Created; public Tarefa? Deleted; public bool LastTrackChanges;
+        public Tarefa? Single; public IEnumerable<Tarefa> Items = []; public Tarefa? Created; public Tarefa? Updated; public Tarefa? Deleted; public bool LastTrackChanges;
         public Task<IEnumerable<Tarefa>> GetTarefasAsync(Guid id, TarefaParameters p, bool trackChanges) { LastTrackChanges = trackChanges; return Task.FromResult(Items); }
         public Task<Tarefa?> GetTarefaAsync(Guid c, Guid id, bool trackChanges) { LastTrackChanges = trackChanges; return Task.FromResult(Single); }
         public void Create(Tarefa t) => Created = t;
-        public void Update(Tarefa t) { }
+        public void Update(Tarefa t) => Updated = t;
         public void Delete(Tarefa t) => Deleted = t;
     }
 
