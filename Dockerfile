@@ -2,7 +2,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /source
 
-COPY global.json ./
+COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY Domain/Domain.csproj Domain/
 COPY Persistence/Persistence.csproj Persistence/
 COPY Application/Application.csproj Application/
@@ -30,9 +30,9 @@ ENV TODO_DB_HOST=localhost \
 
 RUN dotnet tool install --tool-path /tools dotnet-ef --version 11.0.1
 RUN case "$TARGETARCH" in \
-      amd64) echo linux-x64 ;; \
-      arm64) echo linux-arm64 ;; \
-      *) echo "Arquitetura não suportada: $TARGETARCH" >&2; exit 1 ;; \
+    amd64) echo linux-x64 ;; \
+    arm64) echo linux-arm64 ;; \
+    *) echo "Arquitetura não suportada: $TARGETARCH" >&2; exit 1 ;; \
     esac > /tmp/rid
 RUN /tools/dotnet-ef migrations bundle \
     --project Persistence/Persistence.csproj \
