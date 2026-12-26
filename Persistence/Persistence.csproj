@@ -6,21 +6,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Lumia.Foundation.EFRepository" Version="0.16.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
+    <PackageReference Include="Lumia.Foundation.EFRepository" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.8.1" />
+    <PackageReference Include="System.Linq.Dynamic.Core" />
   </ItemGroup>
 
-  <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
 
 </Project>
